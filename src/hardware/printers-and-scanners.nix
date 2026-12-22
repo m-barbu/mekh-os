@@ -15,7 +15,7 @@
         name = "XEROX_B215";
         # IPP is now the new universal standard. PostScript based printing has become obsolete.
         # Note: lpadmin queries the printer when the queue is created, so it
-        # has to be powered on during a rebuild that (re)creates this queue.
+        # has to be reachable for that; see the ensure-printers timer below.
         deviceUri = "ipp://192.168.1.2/ipp/print";
         model = "everywhere";
 
@@ -30,6 +30,18 @@
         };
       }
     ];
+  };
+
+  # ensure-printers runs once at boot and fails if the printer is off (or the
+  # network isn't up yet). Keep retrying it until it succeeds; once it does,
+  # RemainAfterExit keeps the unit active and the timer stops firing.
+  # (Restart=on-failure would instead hold up boot and nixos-rebuild switch.)
+  systemd.timers.ensure-printers = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "1min";
+      OnUnitInactiveSec = "1min";
+    };
   };
 
   # Configure scanners

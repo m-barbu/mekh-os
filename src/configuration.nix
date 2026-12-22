@@ -45,6 +45,7 @@ in
 
   imports = [
     ./cachix.nix
+    ./services/scan-to-ftp.nix
     (import ./hardware/configuration.nix (
       let
         modulesPath = args.modulesPath;
