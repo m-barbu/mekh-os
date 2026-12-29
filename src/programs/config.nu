@@ -1,12 +1,22 @@
-let fish_completer = {|spans|
-    fish --command $"complete '--do-complete=($spans | str join ' ')'"
-    | from tsv --flexible --noheaders --no-infer
-    | rename value description
-    | update value {
-        if ($in | path exists) and ($in | str contains ' ') {
-            $'"($in | str replace "\"" "\\\"" )"'
+# Tab completion for external commands, answered by fish.
+# `place.command` holds the words of the command being completed, exactly as typed (quotes included).
+let fish_completer = {|place|
+    # fish has no backtick strings
+    let words = $place.command | each {|word|
+        if ($word starts-with '`') { $word | str replace --all '`' '"' } else { $word }
+    }
+
+    # The words are passed as arguments, not pasted into the script, so quotes in them are safe
+    ^fish --command 'complete "--do-complete=$argv"' -- ...$words
+    | lines
+    | split column --number 2 "\t" value description
+    | update value {|row|
+        # fish returns bare text, so quote whatever Nushell would not read as a plain word
+        if $row.value =~ r#'[\s\\'"`$;|&<>(){}\[\]*?]|^#'# {
+            # ~ is not expanded inside quotes
+            $row.value | str replace --regex '^~(?=/|$)' $nu.home-dir | to json --raw
         } else {
-            $in
+            $row.value
         }
     }
 }
