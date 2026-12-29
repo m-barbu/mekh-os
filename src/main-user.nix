@@ -64,7 +64,7 @@ in
       pdftk
 
       # Office Tools
-      libreoffice-fresh
+      libreoffice
 
       # Video Editing
       kdePackages.kdenlive

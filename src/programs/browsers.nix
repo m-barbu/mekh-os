@@ -234,30 +234,24 @@
         {
           # NOTE: Number prefix in names is a hack.
           "1. Regular" = {
-            id = "c6de089c-410d-4206-961d-ab11f988d40a";
             icon = "🏠";
           };
           "2. Personal" = {
-            id = "b2c6a9df-40fa-486e-b91a-0cddcf3ef1ae";
             icon = "🫆";
           };
           "3. Study" = {
-            id = "cdd10fab-4fc5-494b-9041-325e5759195b";
             icon = "👓";
             container = containers.Study.id;
           };
           "4. Fun" = {
-            id = "f39b5c10-71a6-4b09-94d2-bd02dff87b9e";
             icon = "🎠";
             container = containers.Fun.id;
           };
           "5. Shopping" = {
-            id = "78aabdad-8aae-4fe0-8ff0-2a0c6c4ccc24";
             icon = "🛒";
             container = containers.Shopping.id;
           };
           "6. Music" = {
-            id = "e1d0f2b4-39f8-4c11-a71d-5efc9b32b25c";
             icon = "🎼";
             container = containers.Music.id;
           };
