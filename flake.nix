@@ -3,7 +3,7 @@
 # https://discourse.nixos.org/t/cant-use-let-for-inputs/66778
 
 {
-  description = "Matei's NixOS Config";
+  description = "Mekh OS";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
