@@ -2,7 +2,7 @@
 
 Are you tired of MacOS? Then try Mekh OS!
 
-It's based off of NixOS, and is currently a _work in progress_!
+It's based off of NixOS, and is currently a **work in progress**!
 
 Unlike other operating systems, the entire image is pinned down in declarative
 configs (`.nix` files). I named it after the Armenian word մեխ (_mekh_, "nail"),
